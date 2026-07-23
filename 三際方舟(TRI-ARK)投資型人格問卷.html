@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>三際方舟 TRI-ARK | 投資 8 型人格測驗</title>
+
+    <!-- Google Fonts & FontAwesome Icons -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@600;800;900&family=Noto+Sans+TC:wght@300;400;500;700;900&family=Rajdhani:wght@500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <style>
+        /* ==========================================================================
+           1. SCI-FI THEME & DESKTOP-FIRST RESPONSIVE SETUP
+           ========================================================================== */
+        :root {
+            --bg-dark: #050914;
+            --bg-card: rgba(11, 20, 42, 0.85);
+            --bg-card-border: rgba(0, 240, 255, 0.3);
+            --primary-cyan: #00f0ff;
+            --primary-blue: #1d61ff;
+            --glow-cyan: rgba(0, 240, 255, 0.4);
+            --text-main: #ffffff;
+            --text-muted: #94a3b8;
+            --text-sub: #cbd5e1;
+            --card-radius: 20px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            user-select: none;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background-color: var(--bg-dark);
+            background-image: 
+                radial-gradient(circle at 20% 15%, rgba(29, 97, 255, 0.2) 0%, transparent 45%),
+                radial-gradient(circle at 80% 80%, rgba(0, 240, 255, 0.15) 0%, transparent 50%),
+                linear-gradient(rgba(5, 9, 20, 0.96), rgba(5, 9, 20, 0.96)),
+                repeating-linear-gradient(0deg, transparent, transparent 2px, rgba(0, 240, 255, 0.02) 3px, rgba(0, 240, 255, 0.02) 3px);
+            color: var(--text-main);
+            font-family: 'Noto Sans TC', sans-serif;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            overflow-x: hidden;
+            position: relative;
+        }
+
+        /* Ambient Sci-fi Grid Overlay */
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: linear-gradient(90deg, rgba(0, 240, 255, 0.03) 1px, transparent 1px),
+                        linear-gradient(rgba(0, 240, 255, 0.03) 1px, transparent 1px);
+            background-size: 50px 50px;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ==========================================================================
+           2. HEADER & ENLARGED TRANSPARENT LOGO
+           ========================================================================== */
+        header {
+            width: 100%;
+            max-width: 1000px;
+            padding: 22px 32px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            z-index: 10;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.18);
+            background: rgba(5, 9, 20, 0.85);
+            backdrop-filter: blur(12px);
+            position: sticky;
+            top: 0;
+        }
+
+        .brand-logo-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .brand-logo {
+            height: 76px;
+            width: auto;
+            object-fit: contain;
+            mix-blend-mode: screen;
+            filter: brightness(2.2) contrast(1.2) drop-shadow(0 0 12px rgba(0, 240, 255, 0.65));
+            transition: all 0.3s ease;
+        }
+
+        .header-sys-status {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            color: var(--primary-cyan);
+            letter-spacing: 2px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: rgba(0, 240, 255, 0.08);
+            padding: 10px 20px;
+            border-radius: 30px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .status-dot {
+            width: 9px;
+            height: 9px;
+            background-color: var(--primary-cyan);
+            border-radius: 50%;
+            box-shadow: 0 0 10px var(--primary-cyan);
+            animation: pulseDot 1.5s infinite alternate;
+        }
+
+        @keyframes pulseDot {
+            0% { opacity: 0.4; transform: scale(0.8); }
+            100% { opacity: 1; transform: scale(1.3); }
+        }
+
+        /* ==========================================================================
+           3. MAIN CONTAINER
+           ========================================================================== */
+        main {
+            width: 100%;
+            max-width: 920px;
+            padding: 40px 24px 60px 24px;
+            z-index: 5;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            flex-grow: 1;
+        }
+
+        .view-section {
+            width: 100%;
+            display: none;
+            opacity: 0;
+            transform: translateY(20px);
+            transition: opacity 0.4s ease, transform 0.4s ease;
+        }
+
+        .view-section.active {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* ==========================================================================
+           4. WELCOME SCREEN
+           ========================================================================== */
+        .welcome-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--bg-card-border);
+            border-radius: var(--card-radius);
+            padding: 52px 48px;
+            text-align: center;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 30px rgba(0, 240, 255, 0.08);
+            position: relative;
+            overflow: hidden;
+            width: 100%;
+        }
+
+        .welcome-card::before {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; height: 3px;
+            background: linear-gradient(90deg, transparent, var(--primary-cyan), transparent);
+        }
+
+        .hero-badge {
+            display: inline-block;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 13px;
+            letter-spacing: 2.5px;
+            color: var(--primary-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            padding: 8px 22px;
+            border-radius: 50px;
+            margin-bottom: 24px;
+            text-transform: uppercase;
+        }
+
+        .welcome-title {
+            font-size: 38px;
+            font-weight: 900;
+            line-height: 1.35;
+            margin-bottom: 20px;
+            background: linear-gradient(135deg, #ffffff 40%, var(--primary-cyan) 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        .welcome-desc {
+            color: var(--text-sub);
+            font-size: 18px;
+            line-height: 1.8;
+            margin-bottom: 36px;
+            font-weight: 300;
+            max-width: 760px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .archetypes-preview-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 12px;
+            margin-bottom: 40px;
+            width: 100%;
+        }
+
+        .preview-tag {
+            background: rgba(255, 255, 255, 0.04);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 10px;
+            padding: 12px 8px;
+            font-size: 14px;
+            color: var(--text-sub);
+            text-align: center;
+            font-weight: 500;
+        }
+
+        .sci-btn {
+            background: linear-gradient(135deg, var(--primary-blue), var(--primary-cyan));
+            color: #000;
+            font-family: 'Noto Sans TC', sans-serif;
+            font-weight: 900;
+            font-size: 19px;
+            letter-spacing: 1.5px;
+            padding: 18px 48px;
+            border: none;
+            border-radius: 50px;
+            cursor: pointer;
+            box-shadow: 0 0 30px rgba(0, 240, 255, 0.4);
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 12px;
+            width: 100%;
+            max-width: 360px;
+        }
+
+        .sci-btn:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 0 45px rgba(0, 240, 255, 0.75);
+        }
+
+        /* ==========================================================================
+           5. QUIZ SCREEN
+           ========================================================================== */
+        .quiz-header {
+            width: 100%;
+            margin-bottom: 24px;
+        }
+
+        .quiz-progress-bar-bg {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 10px;
+            overflow: hidden;
+            position: relative;
+            margin-bottom: 14px;
+            border: 1px solid rgba(0, 240, 255, 0.25);
+        }
+
+        .quiz-progress-fill {
+            height: 100%;
+            width: 8.33%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-cyan));
+            box-shadow: 0 0 15px var(--primary-cyan);
+            transition: width 0.35s ease;
+        }
+
+        .quiz-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            font-family: 'Orbitron', sans-serif;
+            font-size: 15px;
+            color: var(--primary-cyan);
+        }
+
+        .question-card {
+            background: var(--bg-card);
+            border: 1.5px solid var(--bg-card-border);
+            border-radius: var(--card-radius);
+            padding: 40px 36px;
+            width: 100%;
+            backdrop-filter: blur(16px);
+            box-shadow: 0 20px 45px rgba(0, 0, 0, 0.6);
+        }
+
+        .question-num {
+            font-family: 'Rajdhani', sans-serif;
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            letter-spacing: 2.5px;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+        }
+
+        .question-text {
+            font-size: 23px;
+            font-weight: 700;
+            line-height: 1.5;
+            color: #ffffff;
+            margin-bottom: 32px;
+        }
+
+        .options-container {
+            display: flex;
+            flex-direction: column;
+            gap: 16px;
+            width: 100%;
+        }
+
+        .option-btn {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 20px 24px;
+            color: var(--text-main);
+            font-size: 17px;
+            font-weight: 400;
+            line-height: 1.5;
+            text-align: left;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            align-items: flex-start;
+            gap: 16px;
+        }
+
+        .option-btn .opt-prefix {
+            font-family: 'Orbitron', sans-serif;
+            font-weight: 800;
+            color: var(--primary-cyan);
+            background: rgba(0, 240, 255, 0.1);
+            width: 32px;
+            height: 32px;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            font-size: 14px;
+            border: 1px solid rgba(0, 240, 255, 0.3);
+        }
+
+        .option-btn:hover {
+            background: rgba(0, 240, 255, 0.12);
+            border-color: var(--primary-cyan);
+            transform: translateX(6px);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.25);
+        }
+
+        /* ==========================================================================
+           6. SCANNING / LOADING SCREEN
+           ========================================================================== */
+        .loading-card {
+            text-align: center;
+            padding: 80px 20px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            width: 100%;
+        }
+
+        .scanner-ring {
+            width: 110px;
+            height: 110px;
+            border: 4px solid rgba(0, 240, 255, 0.15);
+            border-top: 4px solid var(--primary-cyan);
+            border-bottom: 4px solid var(--primary-blue);
+            border-radius: 50%;
+            animation: spin 1.2s linear infinite;
+            margin-bottom: 32px;
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
+        }
+
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .loading-title {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 20px;
+            color: var(--primary-cyan);
+            letter-spacing: 2px;
+            margin-bottom: 12px;
+        }
+
+        .loading-sub {
+            color: var(--text-muted);
+            font-size: 15px;
+        }
+
+        /* ==========================================================================
+           7. RESULT SCREEN & RESULT CARD WITH ENLARGED LOGO
+           ========================================================================== */
+        .result-actions {
+            width: 100%;
+            display: flex;
+            justify-content: center;
+            margin-bottom: 32px;
+        }
+
+        .action-btn-group {
+            display: flex;
+            gap: 16px;
+            width: 100%;
+            max-width: 520px;
+        }
+
+        .action-btn-secondary {
+            background: rgba(255, 255, 255, 0.08);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            font-size: 16px;
+            font-weight: 600;
+            padding: 16px 24px;
+            border-radius: 30px;
+            cursor: pointer;
+            flex: 1;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 10px;
+            transition: all 0.25s;
+        }
+
+        .action-btn-secondary:hover {
+            background: rgba(0, 240, 255, 0.18);
+            border-color: var(--primary-cyan);
+            transform: translateY(-2px);
+            box-shadow: 0 0 20px rgba(0, 240, 255, 0.2);
+        }
+
+        .result-card-wrapper {
+            width: 100%;
+            max-width: 520px;
+            display: flex;
+            justify-content: center;
+        }
+
+        .result-card {
+            width: 100%;
+            background: linear-gradient(160deg, #070d1e 0%, #0a1329 50%, #050914 100%);
+            border: 2px solid rgba(0, 240, 255, 0.4);
+            border-radius: 22px;
+            padding: 28px 24px;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.25), inset 0 0 20px rgba(0, 240, 255, 0.1);
+            position: relative;
+            color: #ffffff;
+            overflow: hidden;
+        }
+
+        /* Card Header */
+        .sc-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 16px;
+            border-bottom: 1px dashed rgba(0, 240, 255, 0.25);
+            margin-bottom: 20px;
+        }
+
+        .sc-logo {
+            height: 54px;
+            mix-blend-mode: screen;
+            filter: brightness(2.2) contrast(1.2) drop-shadow(0 0 10px rgba(0, 240, 255, 0.7));
+        }
+
+        .sc-badge {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 11px;
+            color: var(--primary-cyan);
+            border: 1px solid rgba(0, 240, 255, 0.35);
+            background: rgba(0, 240, 255, 0.08);
+            padding: 5px 12px;
+            border-radius: 12px;
+            letter-spacing: 1px;
+        }
+
+        /* Main Archetype Info */
+        .sc-hero {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .sc-icon-wrapper {
+            width: 72px;
+            height: 72px;
+            margin: 0 auto 12px auto;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1.5px solid var(--primary-cyan);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 32px;
+            color: var(--primary-cyan);
+            box-shadow: 0 0 25px rgba(0, 240, 255, 0.35);
+        }
+
+        .sc-title {
+            font-size: 28px;
+            font-weight: 900;
+            letter-spacing: 1px;
+            background: linear-gradient(135deg, #ffffff, var(--primary-cyan));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 6px;
+        }
+
+        .sc-tagline {
+            font-size: 14px;
+            color: var(--primary-cyan);
+            font-weight: 500;
+            margin-bottom: 14px;
+        }
+
+        .sc-desc {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.65;
+            text-align: justify;
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 12px;
+            padding: 12px 14px;
+            margin-bottom: 18px;
+            border: 1px solid rgba(255, 255, 255, 0.07);
+        }
+
+        /* Metrics / Radar Bars */
+        .sc-metrics {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            margin-bottom: 18px;
+            background: rgba(0, 0, 0, 0.25);
+            padding: 14px;
+            border-radius: 14px;
+            border: 1px solid rgba(0, 240, 255, 0.12);
+        }
+
+        .metric-row {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            font-size: 12px;
+        }
+
+        .metric-label {
+            color: var(--text-muted);
+            width: 80px;
+        }
+
+        .metric-bar-bg {
+            flex-grow: 1;
+            height: 7px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 4px;
+            margin: 0 12px;
+            overflow: hidden;
+        }
+
+        .metric-bar-fill {
+            height: 100%;
+            background: linear-gradient(90deg, var(--primary-blue), var(--primary-cyan));
+            border-radius: 4px;
+        }
+
+        .metric-val {
+            font-family: 'Rajdhani', sans-serif;
+            font-weight: 700;
+            color: var(--primary-cyan);
+            width: 35px;
+            text-align: right;
+        }
+
+        /* Compatibility Grid */
+        .sc-compat-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 12px;
+            margin-bottom: 18px;
+        }
+
+        .compat-box {
+            background: rgba(255, 255, 255, 0.03);
+            border-radius: 10px;
+            padding: 10px 12px;
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            font-size: 12px;
+        }
+
+        .compat-title {
+            color: var(--text-muted);
+            font-size: 11px;
+            margin-bottom: 4px;
+        }
+
+        .compat-name {
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        /* Card Footer */
+        .sc-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 14px;
+            border-top: 1px solid rgba(255, 255, 255, 0.12);
+            font-size: 11px;
+            color: var(--text-muted);
+        }
+
+        .sc-footer-brand {
+            font-family: 'Orbitron', sans-serif;
+            color: var(--primary-cyan);
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           8. ALL ARCHETYPES MODAL (8型人格簡介視窗)
+           ========================================================================== */
+        .modal-overlay {
+            position: fixed;
+            top: 0; left: 0; width: 100vw; height: 100vh;
+            background: rgba(3, 7, 18, 0.85);
+            backdrop-filter: blur(12px);
+            z-index: 999;
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+            opacity: 0;
+            transition: opacity 0.3s ease;
+        }
+
+        .modal-overlay.active {
+            display: flex;
+            opacity: 1;
+        }
+
+        .modal-container {
+            background: var(--bg-card);
+            border: 1.5px solid var(--primary-cyan);
+            border-radius: var(--card-radius);
+            width: 100%;
+            max-width: 860px;
+            max-height: 85vh;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 0 50px rgba(0, 240, 255, 0.3);
+            overflow: hidden;
+            position: relative;
+        }
+
+        .modal-header {
+            padding: 24px 28px;
+            border-bottom: 1px solid rgba(0, 240, 255, 0.2);
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: rgba(5, 9, 20, 0.9);
+        }
+
+        .modal-title {
+            font-size: 22px;
+            font-weight: 800;
+            color: #ffffff;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .modal-title i {
+            color: var(--primary-cyan);
+        }
+
+        .modal-close-btn {
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            color: #ffffff;
+            width: 36px;
+            height: 36px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            transition: all 0.2s;
+        }
+
+        .modal-close-btn:hover {
+            background: rgba(0, 240, 255, 0.2);
+            color: var(--primary-cyan);
+            border-color: var(--primary-cyan);
+        }
+
+        .modal-body {
+            padding: 24px 28px;
+            overflow-y: auto;
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 20px;
+        }
+
+        .modal-body::-webkit-scrollbar {
+            width: 6px;
+        }
+
+        .modal-body::-webkit-scrollbar-thumb {
+            background: var(--primary-cyan);
+            border-radius: 10px;
+        }
+
+        .modal-body::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.05);
+        }
+
+        .archetype-detail-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(0, 240, 255, 0.15);
+            border-radius: 14px;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+            transition: all 0.25s;
+        }
+
+        .archetype-detail-card:hover {
+            border-color: var(--primary-cyan);
+            background: rgba(0, 240, 255, 0.05);
+            box-shadow: 0 0 15px rgba(0, 240, 255, 0.15);
+        }
+
+        .adc-top {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .adc-icon {
+            width: 42px;
+            height: 42px;
+            border-radius: 10px;
+            background: rgba(0, 240, 255, 0.1);
+            border: 1px solid var(--primary-cyan);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--primary-cyan);
+            font-size: 20px;
+            flex-shrink: 0;
+        }
+
+        .adc-name {
+            font-size: 18px;
+            font-weight: 700;
+            color: #ffffff;
+        }
+
+        .adc-tagline {
+            font-size: 12px;
+            color: var(--primary-cyan);
+            font-weight: 500;
+        }
+
+        .adc-desc {
+            font-size: 13px;
+            color: var(--text-sub);
+            line-height: 1.6;
+        }
+
+        .adc-target {
+            margin-top: auto;
+            padding-top: 10px;
+            border-top: 1px dashed rgba(255, 255, 255, 0.1);
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+
+        .adc-target span {
+            color: #ffffff;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           9. MOBILE RESPONSIVE ADAPTATION (≤ 600px)
+           ========================================================================== */
+        @media (max-width: 600px) {
+            header {
+                padding: 12px 16px;
+            }
+            .brand-logo {
+                height: 52px;
+            }
+            .header-sys-status {
+                font-size: 11px;
+                padding: 6px 12px;
+            }
+            main {
+                padding: 20px 14px 40px 14px;
+            }
+            .welcome-card {
+                padding: 32px 20px;
+            }
+            .welcome-title {
+                font-size: 26px;
+            }
+            .welcome-desc {
+                font-size: 15px;
+                line-height: 1.6;
+            }
+            .archetypes-preview-grid {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 8px;
+            }
+            .question-card {
+                padding: 24px 18px;
+            }
+            .question-text {
+                font-size: 18px;
+            }
+            .option-btn {
+                padding: 14px 16px;
+                font-size: 15px;
+            }
+            .result-card {
+                padding: 20px 16px;
+            }
+            .sc-logo {
+                height: 42px;
+            }
+            .action-btn-group {
+                flex-direction: column;
+                gap: 10px;
+            }
+            .modal-body {
+                grid-template-columns: 1fr;
+                padding: 16px;
+                gap: 14px;
+            }
+            .modal-header {
+                padding: 16px 20px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- HEADER BAR -->
+    <header>
+        <div class="brand-logo-wrapper">
+            <img src="blueee_transparent.png" alt="三際方舟 TRI-ARK" class="brand-logo" id="header-logo" onerror="this.src='blueee.png'">
+        </div>
+        <div class="header-sys-status">
+            <span class="status-dot"></span>
+            <span>TRI-ARK DIAGNOSTIC</span>
+        </div>
+    </header>
+
+    <main>
+        <!-- ================= WELCOME VIEW ================= -->
+        <section id="view-welcome" class="view-section active">
+            <div class="welcome-card">
+                <div class="hero-badge">8 Archetype Assessment</div>
+                <h1 class="welcome-title">三際方舟<br>投資 8 型人格測試</h1>
+                <p class="welcome-desc">
+                    12 條戰略決策情境，深度剖析你的資本思考維度、風險防禦機制與市場戰術因子。解碼屬於你的專屬投資基因。
+                </p>
+
+                <div class="archetypes-preview-grid">
+                    <div class="preview-tag">方舟艦長</div>
+                    <div class="preview-tag">深潛獵人</div>
+                    <div class="preview-tag">財報狙擊手</div>
+                    <div class="preview-tag">賽道信徒</div>
+                    <div class="preview-tag">閃電交易者</div>
+                    <div class="preview-tag">順風航海家</div>
+                    <div class="preview-tag">淘金冒險家</div>
+                    <div class="preview-tag">聖殿守衛者</div>
+                </div>
+
+                <button class="sci-btn" onclick="startQuiz()">
+                    <span>開啟基因掃描</span>
+                    <i class="fa-solid fa-arrow-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- ================= QUIZ VIEW ================= -->
+        <section id="view-quiz" class="view-section">
+            <div class="quiz-header">
+                <div class="quiz-progress-bar-bg">
+                    <div id="quiz-progress-fill" class="quiz-progress-fill"></div>
+                </div>
+                <div class="quiz-meta">
+                    <span id="quiz-step-text">QUESTION 01 / 12</span>
+                    <span id="quiz-percent-text">8%</span>
+                </div>
+            </div>
+
+            <div class="question-card">
+                <div class="question-num" id="q-num-label">PHASE 01</div>
+                <div class="question-text" id="q-text">問題載入中...</div>
+                
+                <div class="options-container" id="options-box">
+                    <!-- Options injected by JS -->
+                </div>
+            </div>
+        </section>
+
+        <!-- ================= LOADING VIEW ================= -->
+        <section id="view-loading" class="view-section">
+            <div class="loading-card">
+                <div class="scanner-ring"></div>
+                <div class="loading-title">DECISION MATRIX PROCESSING</div>
+                <div class="loading-sub">正在交疊 12 維戰略數據... 解碼投資人格檔案</div>
+            </div>
+        </section>
+
+        <!-- ================= RESULT VIEW ================= -->
+        <section id="view-result" class="view-section">
+            <div class="result-actions">
+                <div class="action-btn-group">
+                    <button class="action-btn-secondary" onclick="restartQuiz()">
+                        <i class="fa-solid fa-rotate-right"></i>
+                        <span>重新測試</span>
+                    </button>
+                    <button class="action-btn-secondary" onclick="openArchetypesModal()">
+                        <i class="fa-solid fa-layer-group"></i>
+                        <span>查看其他類型特質</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- RESULT CARD -->
+            <div class="result-card-wrapper">
+                <div class="result-card">
+                    <!-- Card Top Bar -->
+                    <div class="sc-header">
+                        <img src="blueee_transparent.png" alt="三際方舟 TRI-ARK" class="sc-logo" onerror="this.src='blueee.png'">
+                        <div class="sc-badge">INVESTMENT ARCHETYPE</div>
+                    </div>
+
+                    <!-- Hero Section -->
+                    <div class="sc-hero">
+                        <div class="sc-icon-wrapper" id="res-icon">
+                            <i class="fa-solid fa-anchor"></i>
+                        </div>
+                        <h2 class="sc-title" id="res-title">方舟艦長</h2>
+                        <div class="sc-tagline" id="res-tagline">「多市場分散，均衡穩健佈局」</div>
+                    </div>
+
+                    <!-- Personality Summary -->
+                    <div class="sc-desc" id="res-desc">
+                        你擁有大局觀與極佳的風控紀律，不輕易被單一資產的波動動搖。你重視資產配置與多元化分散，如同航行於風暴中的旗艦，靠系統與複利穩步向前。
+                    </div>
+
+                    <!-- Metrics / Radar Bars -->
+                    <div class="sc-metrics">
+                        <div class="metric-row">
+                            <span class="metric-label">風險承受力</span>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill" id="m-bar-risk" style="width: 60%;"></div></div>
+                            <span class="metric-val" id="m-val-risk">60%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">集中進攻力</span>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill" id="m-bar-conc" style="width: 40%;"></div></div>
+                            <span class="metric-val" id="m-val-conc">40%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">研究分析度</span>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill" id="m-bar-fund" style="width: 80%;"></div></div>
+                            <span class="metric-val" id="m-val-fund">80%</span>
+                        </div>
+                        <div class="metric-row">
+                            <span class="metric-label">交易敏銳度</span>
+                            <div class="metric-bar-bg"><div class="metric-bar-fill" id="m-bar-speed" style="width: 50%;"></div></div>
+                            <span class="metric-val" id="m-val-speed">50%</span>
+                        </div>
+                    </div>
+
+                    <!-- Compatibility -->
+                    <div class="sc-compat-grid">
+                        <div class="compat-box">
+                            <div class="compat-title">🤝 最佳戰略隊友</div>
+                            <div class="compat-name" id="res-partner">深潛獵人</div>
+                        </div>
+                        <div class="compat-box">
+                            <div class="compat-title">⚡ 致命策略剋星</div>
+                            <div class="compat-name" id="res-nemesis">閃電交易者</div>
+                        </div>
+                    </div>
+
+                    <!-- Footer -->
+                    <div class="sc-footer">
+                        <span class="sc-footer-brand">三際方舟 TRI-ARK</span>
+                        <span>解碼資本基因 · 掌握市場脈動</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ================= ALL ARCHETYPES MODAL ================= -->
+    <div class="modal-overlay" id="archetypes-modal">
+        <div class="modal-container">
+            <div class="modal-header">
+                <div class="modal-title">
+                    <i class="fa-solid fa-cubes"></i>
+                    <span>三際方舟 8 型投資人格圖鑑</span>
+                </div>
+                <button class="modal-close-btn" onclick="closeArchetypesModal()">
+                    <i class="fa-solid fa-xmark"></i>
+                </button>
+            </div>
+            <div class="modal-body" id="modal-archetypes-list">
+                <!-- Dynamically populated by JS -->
+            </div>
+        </div>
+    </div>
+
+    <script>
+        const questions = [
+            {
+                num: "PHASE 01",
+                text: "當你獲得一筆額外的 100 萬資金時，你會如何進行初始分配？",
+                options: [
+                    { label: "均勻分佈在美股大盤、債券、高股息與黃金等不同資產中", score: { long: 1, conc: -2, fund: 1, agg: -2 } },
+                    { label: "精選 1-3 隻經過深度研究的優質公司，重倉買入", score: { long: 1, conc: 2, fund: 2, agg: 1 } },
+                    { label: "集中投入當前最強熱門大趨勢（如 AI / 新能源）", score: { long: 1, conc: 2, fund: -1, agg: 2 } },
+                    { label: "保留大部分現金/定存，小量投入試探市場", score: { long: -1, conc: -2, fund: 0, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 02",
+                text: "假設你持有的一隻股票在兩週內無預警下跌了 20%，你的第一反應是？",
+                options: [
+                    { label: "檢視基本面，若無壞變且看好，逢低加倉", score: { long: 2, conc: 1, fund: 2, agg: 1 } },
+                    { label: "觸及紀律線，立即清倉轉移至強勢標的", score: { long: -2, conc: 0, fund: -1, agg: 0 } },
+                    { label: "只要大趨勢在就不擔心，關掉 App，安心長期持有", score: { long: 2, conc: 2, fund: -1, agg: 2 } },
+                    { label: "極度焦慮，離場換成定存/國債等保護本金的資產", score: { long: -1, conc: -2, fund: 0, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 03",
+                text: "你如何看待「分散投資（Diversification）」這件事？",
+                options: [
+                    { label: "這是風險控制金律，是實現長期複利的唯一法門", score: { long: 1, conc: -2, fund: 1, agg: -2 } },
+                    { label: "分散是給不了解公司的人準備的，看準就該重倉", score: { long: 1, conc: 2, fund: 1, agg: 2 } },
+                    { label: "隨市場動態調整，強勢時集中，震盪時分散", score: { long: -1, conc: 0, fund: -1, agg: 1 } },
+                    { label: "本金安全最重要，分散只是防守的第一步", score: { long: 0, conc: -2, fund: 0, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 04",
+                text: "你做出一項投資決策前，花最多時間研究的是什麼？",
+                options: [
+                    { label: "公司的財務報表、護城河、管理層與估值模型", score: { long: 1, conc: 1, fund: 2, agg: -1 } },
+                    { label: "K 線圖、均線形態、成交量與技術指標", score: { long: -2, conc: 0, fund: -2, agg: 0 } },
+                    { label: "宏觀趨勢、行業未來 5-10 年的顛覆性潛力", score: { long: 2, conc: 1, fund: -1, agg: 1 } },
+                    { label: "財報發布日期、分析師評級與突發催化劑消息", score: { long: -1, conc: 1, fund: 1, agg: 1 } }
+                ]
+            },
+            {
+                num: "PHASE 05",
+                text: "哪種市場機會最能吸引你的注意力？",
+                options: [
+                    { label: "業績超預期、短期被市場錯殺的個股爆發點", score: { long: 0, conc: 1, fund: 2, agg: 1 } },
+                    { label: "剛破歷史新高、動能極強的趨勢標的", score: { long: -2, conc: 0, fund: -2, agg: 1 } },
+                    { label: "正在改變世界的顛覆性科技或新商業模式", score: { long: 2, conc: 2, fund: 0, agg: 2 } },
+                    { label: "股息率超高、現金流極其穩健的老牌龍頭", score: { long: 2, conc: -1, fund: 1, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 06",
+                text: "當你聽到身邊朋友推薦一隻「未來的百倍潛力股」時，你會？",
+                options: [
+                    { label: "完全不為所動，按原本防守計劃執行", score: { long: 1, conc: -2, fund: 1, agg: -2 } },
+                    { label: "拿極小筆資金「試水溫」，輸得起就玩", score: { long: -1, conc: -1, fund: -2, agg: 2 } },
+                    { label: "深入研究業務邏輯，真有護城河才重倉", score: { long: 2, conc: 2, fund: 2, agg: 1 } },
+                    { label: "觀察 K 線是否已向上突破，有勢才跟", score: { long: -1, conc: 0, fund: -2, agg: 1 } }
+                ]
+            },
+            {
+                num: "PHASE 07",
+                text: "你平均持有一項資產/股票的時間通常是多久？",
+                options: [
+                    { label: "數分鐘至當天，絕不帶單過夜（即日交易）", score: { long: -3, conc: 1, fund: -2, agg: 2 } },
+                    { label: "數天至數週，隨波段與業績調整", score: { long: -1, conc: 0, fund: 0, agg: 1 } },
+                    { label: "幾個月至一年，隨大盤與行業動能輪動", score: { long: 0, conc: 0, fund: -1, agg: 0 } },
+                    { label: "數年起步，只要基本面沒壞就一直持有", score: { long: 3, conc: 1, fund: 2, agg: -1 } }
+                ]
+            },
+            {
+                num: "PHASE 08",
+                text: "在交易中，你對「止蝕 / 止賺」的執行方式是？",
+                options: [
+                    { label: "設置嚴格機械式止蝕線，到了價格列車離場", score: { long: -2, conc: -1, fund: -1, agg: -1 } },
+                    { label: "技術指標跌破才調整，動能轉移即換倉", score: { long: -1, conc: 0, fund: -2, agg: 0 } },
+                    { label: "基本面變壞才賣出，忽略短期價格噪音", score: { long: 2, conc: 2, fund: 2, agg: 1 } },
+                    { label: "只要有 10%-20% 利潤獨立鎖定，求穩第一", score: { long: -1, conc: -2, fund: 0, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 09",
+                text: "你每天看盤（盯盤）的頻率是？",
+                options: [
+                    { label: "全天候盯盤，關注每秒價格變化與成交明細", score: { long: -3, conc: 1, fund: -2, agg: 2 } },
+                    { label: "開盤/收盤或有重大新聞時查看", score: { long: -1, conc: 0, fund: 1, agg: 0 } },
+                    { label: "週末或定期（每週/每月）檢查組合", score: { long: 2, conc: -1, fund: 1, agg: -1 } },
+                    { label: "偶爾看一下，平時主要關注宏觀與產業新聞", score: { long: 2, conc: 0, fund: 1, agg: -1 } }
+                ]
+            },
+            {
+                num: "PHASE 10",
+                text: "如果用一種交通工具形容你的投資風格，你覺得最像？",
+                options: [
+                    { label: "航空母艦：龐大穩健，配備護航，對抗風浪", score: { long: 2, conc: -2, fund: 1, agg: -2 } },
+                    { label: "戰鬥機：速度極快，精準打擊，果斷進出", score: { long: -2, conc: 1, fund: 0, agg: 2 } },
+                    { label: "潛水艇：潛伏極深，耐心等待最佳獵物出現", score: { long: 2, conc: 2, fund: 2, agg: 0 } },
+                    { label: "太空火箭：瞄準星辰大海，目標是外太空", score: { long: 2, conc: 2, fund: -1, agg: 3 } }
+                ]
+            },
+            {
+                num: "PHASE 11",
+                text: "市場突然迎來狂熱牛市，熱門股天天飆升，你的操作是？",
+                options: [
+                    { label: "順勢加碼熱門板塊，盡情享受趨勢溢價", score: { long: -1, conc: 1, fund: -2, agg: 2 } },
+                    { label: "保持冷靜，嚴格按照再平衡機制鎖定利潤", score: { long: 1, conc: -2, fund: 1, agg: -2 } },
+                    { label: "尋找業績有實質支撐的板塊，不碰純概念", score: { long: 2, conc: 1, fund: 2, agg: -1 } },
+                    { label: "擔心泡沫破裂，逐漸換成現金或防守標的", score: { long: -1, conc: -2, fund: 0, agg: -2 } }
+                ]
+            },
+            {
+                num: "PHASE 12",
+                text: "你認為在投資市場中，最終能讓你賺到大錢的最關鍵因素是什麼？",
+                options: [
+                    { label: "認知與信念：比別人早看懂趨勢，敢重倉堅持", score: { long: 2, conc: 2, fund: 1, agg: 2 } },
+                    { label: "紀律與執行：嚴格風控，絕不讓感情影響買賣", score: { long: -1, conc: 0, fund: -1, agg: 0 } },
+                    { label: "系統與配置：資產配置與多元分散，靠複利勝出", score: { long: 2, conc: -2, fund: 1, agg: -2 } },
+                    { label: "敏銳與速度：對資訊、業績與資金流向快速反應", score: { long: -2, conc: 1, fund: 1, agg: 2 } }
+                ]
+            }
+        ];
+
+        const archetypes = {
+            captain: {
+                name: "方舟艦長",
+                tagline: "「多市場分散，均衡穩健佈局」",
+                icon: "fa-solid fa-ship",
+                desc: "具備全盤指揮官視野，不壓注單一市場或單一資產。講求全球化配置、動態再平衡與資產對沖，依靠系統與複利在風暴中平穩前行。",
+                target: "全球寬基指數 ETF (VOO, VT)、防禦型國債、高股息組合、黃金對沖基金",
+                benchmark: { long: 2, conc: -2, fund: 1, agg: -2 },
+                risk: "60%", conc: "35%", fund: "85%", speed: "50%",
+                partner: "深潛獵人", nemesis: "閃電交易者"
+            },
+            diver: {
+                name: "深潛獵人",
+                tagline: "「做足功課，信念重倉長揸」",
+                icon: "fa-solid fa-water",
+                desc: "極致的基本面派。深信「價格終將回歸價值」，不畏懼市場短期暴跌，反而視暴跌為打折加倉的絕佳時機。研究極深且握力極強。",
+                target: "具護城河的高 ROE 龍頭企業 (Apple, Berkshire, 傳統消費龍頭)",
+                benchmark: { long: 3, conc: 2, fund: 3, agg: 1 },
+                risk: "75%", conc: "85%", fund: "95%", speed: "40%",
+                partner: "方舟艦長", nemesis: "順風航海家"
+            },
+            sniper: {
+                name: "財報狙擊手",
+                tagline: "「業績消息一到，大手入貨」",
+                icon: "fa-solid fa-crosshairs",
+                desc: "數據導向的事件驅動型投資者。極度關心業績公佈、財報指引（Guidance）與分析師預期差，擅長在催化劑確定的瞬時精準打擊。",
+                target: "財報即將發布的高波動科技股、業績超預期爆發個股、FDA 藥物審核標的",
+                benchmark: { long: -1, conc: 2, fund: 2, agg: 1 },
+                risk: "70%", conc: "75%", fund: "85%", speed: "80%",
+                partner: "閃電交易者", nemesis: "聖殿守衛者"
+            },
+            pioneer: {
+                name: "賽道信徒",
+                tagline: "「睇準大趨勢，重倉佈局」",
+                icon: "fa-solid fa-rocket",
+                desc: "理想主義與資本結合的代表。堅信科技將改變世界，對 AI、量子計算、基因工程等顛覆性新興領域懷抱強烈信念，願意承受高波動換取百倍潛力。",
+                target: "前沿科技個股 (NVIDIA, Tesla)、AI 產業鏈、顛覆性創新 ETF (ARK系)",
+                benchmark: { long: 3, conc: 2, fund: -1, agg: 3 },
+                risk: "90%", conc: "90%", fund: "60%", speed: "65%",
+                partner: "淘金冒險家", nemesis: "聖殿守衛者"
+            },
+            trader: {
+                name: "閃電交易者",
+                tagline: "「即日買賣，果斷出擊」",
+                icon: "fa-solid fa-bolt",
+                desc: "盤面微觀結構的捕手。依靠量價關係、K 線形態與資金流向做出瞬間決策。嚴格執行止蝕止賺，絕不帶單過夜，享受極致的資金周轉率。",
+                target: "高流動性個股、期權 (Options)、期貨、槓桿 ETF、加密貨幣合約",
+                benchmark: { long: -3, conc: 1, fund: -2, agg: 3 },
+                risk: "85%", conc: "65%", fund: "40%", speed: "98%",
+                partner: "順風航海家", nemesis: "深潛獵人"
+            },
+            rider: {
+                name: "順風航海家",
+                tagline: "「有勢就跟，規律轉倉」",
+                icon: "fa-solid fa-wind",
+                desc: "右側交易與動能投資的實踐者。不主觀預測頂底部，而是順應大盤與行業板塊的輪動強弱，有勢頭就順勢進場，動能衰退就迅速換倉。",
+                target: "行業輪動 ETF、均線呈多頭排列的趨勢強勢股、相對強度 (RS) 高分標的",
+                benchmark: { long: -1, conc: 0, fund: -3, agg: 1 },
+                risk: "65%", conc: "55%", fund: "35%", speed: "85%",
+                partner: "閃電交易者", nemesis: "賽道信徒"
+            },
+            explorer: {
+                name: "淘金冒險家",
+                tagline: "「高風險高回報，尋找百倍股」",
+                icon: "fa-solid fa-compass",
+                desc: "熱衷於極致的回報（Alpha）與下注未知的興奮感。對傳統低回報標的不屑一顧，勇於探索最危險但也最豐厚的荒野，尋找下一個暴富神話。",
+                target: "迷因幣 (Meme Coins)、微型市值小盤股、早期私募項目、高倍率衍生品",
+                benchmark: { long: 0, conc: 2, fund: -2, agg: 3 },
+                risk: "98%", conc: "80%", fund: "45%", speed: "75%",
+                partner: "賽道信徒", nemesis: "方舟艦長"
+            },
+            keeper: {
+                name: "聖殿守衛者",
+                tagline: "「極度保守，現金為王」",
+                icon: "fa-solid fa-shield-halved",
+                desc: "防禦至上的極端保守派。將「本金安全」放在首位，極度厭惡本金虧損的風險。在市場震盪或不確定性高企時，現金與低風險收益才是最大依靠。",
+                target: "短期國債 (T-Bills)、高息定期存款 (FD)、貨幣基金 (MMF)、防守型公共事業股",
+                benchmark: { long: -1, conc: -3, fund: 0, agg: -3 },
+                risk: "20%", conc: "20%", fund: "65%", speed: "30%",
+                partner: "方舟艦長", nemesis: "淘金冒險家"
+            }
+        };
+
+        let currentQuestion = 0;
+        let userScores = { long: 0, conc: 0, fund: 0, agg: 0 };
+
+        function showView(viewId) {
+            document.querySelectorAll('.view-section').forEach(el => el.classList.remove('active'));
+            const target = document.getElementById(viewId);
+            if (target) target.classList.add('active');
+        }
+
+        function startQuiz() {
+            currentQuestion = 0;
+            userScores = { long: 0, conc: 0, fund: 0, agg: 0 };
+            showView('view-quiz');
+            renderQuestion();
+        }
+
+        function renderQuestion() {
+            const q = questions[currentQuestion];
+            const progressPct = Math.round(((currentQuestion + 1) / questions.length) * 100);
+            
+            document.getElementById('quiz-progress-fill').style.width = progressPct + '%';
+            document.getElementById('quiz-step-text').innerText = `QUESTION ${String(currentQuestion + 1).padStart(2, '0')} / 12`;
+            document.getElementById('quiz-percent-text').innerText = `${progressPct}%`;
+
+            document.getElementById('q-num-label').innerText = q.num;
+            document.getElementById('q-text').innerText = q.text;
+
+            const optBox = document.getElementById('options-box');
+            optBox.innerHTML = '';
+
+            const optionLetters = ['A', 'B', 'C', 'D'];
+            q.options.forEach((opt, idx) => {
+                const btn = document.createElement('button');
+                btn.className = 'option-btn';
+                btn.onclick = () => handleOptionSelect(opt.score);
+
+                btn.innerHTML = `
+                    <div class="opt-prefix">${optionLetters[idx]}</div>
+                    <div>${opt.label}</div>
+                `;
+                optBox.appendChild(btn);
+            });
+        }
+
+        function handleOptionSelect(score) {
+            userScores.long += score.long;
+            userScores.conc += score.conc;
+            userScores.fund += score.fund;
+            userScores.agg += score.agg;
+
+            currentQuestion++;
+
+            if (currentQuestion < questions.length) {
+                renderQuestion();
+            } else {
+                calculateResult();
+            }
+        }
+
+        function calculateResult() {
+            showView('view-loading');
+
+            let bestMatchKey = 'captain';
+            let minDistance = Infinity;
+
+            for (const [key, arch] of Object.entries(archetypes)) {
+                const bm = arch.benchmark;
+                const dist = Math.pow(userScores.long - bm.long, 2) +
+                             Math.pow(userScores.conc - bm.conc, 2) +
+                             Math.pow(userScores.fund - bm.fund, 2) +
+                             Math.pow(userScores.agg - bm.agg, 2);
+                if (dist < minDistance) {
+                    minDistance = dist;
+                    bestMatchKey = key;
+                }
+            }
+
+            setTimeout(() => {
+                displayResult(archetypes[bestMatchKey]);
+                showView('view-result');
+            }, 1400);
+        }
+
+        function displayResult(arch) {
+            document.getElementById('res-title').innerText = arch.name;
+            document.getElementById('res-tagline').innerText = arch.tagline;
+            document.getElementById('res-desc').innerText = arch.desc;
+
+            const iconContainer = document.getElementById('res-icon');
+            iconContainer.innerHTML = `<i class="${arch.icon}"></i>`;
+
+            document.getElementById('m-bar-risk').style.width = arch.risk;
+            document.getElementById('m-val-risk').innerText = arch.risk;
+
+            document.getElementById('m-bar-conc').style.width = arch.conc;
+            document.getElementById('m-val-conc').innerText = arch.conc;
+
+            document.getElementById('m-bar-fund').style.width = arch.fund;
+            document.getElementById('m-val-fund').innerText = arch.fund;
+
+            document.getElementById('m-bar-speed').style.width = arch.speed;
+            document.getElementById('m-val-speed').innerText = arch.speed;
+
+            document.getElementById('res-partner').innerText = arch.partner;
+            document.getElementById('res-nemesis').innerText = arch.nemesis;
+        }
+
+        function restartQuiz() {
+            showView('view-welcome');
+        }
+
+        /* 8 型人格圖鑑彈出視窗控制 */
+        function openArchetypesModal() {
+            const modal = document.getElementById('archetypes-modal');
+            const listContainer = document.getElementById('modal-archetypes-list');
+            
+            // 動態建構 8 型人格卡片
+            listContainer.innerHTML = '';
+            for (const [key, arch] of Object.entries(archetypes)) {
+                const card = document.createElement('div');
+                card.className = 'archetype-detail-card';
+                card.innerHTML = `
+                    <div class="adc-top">
+                        <div class="adc-icon"><i class="${arch.icon}"></i></div>
+                        <div>
+                            <div class="adc-name">${arch.name}</div>
+                            <div class="adc-tagline">${arch.tagline}</div>
+                        </div>
+                    </div>
+                    <div class="adc-desc">${arch.desc}</div>
+                    <div class="adc-target">🎯 典型標的：<span>${arch.target}</span></div>
+                `;
+                listContainer.appendChild(card);
+            }
+
+            modal.classList.add('active');
+        }
+
+        function closeArchetypesModal() {
+            const modal = document.getElementById('archetypes-modal');
+            modal.classList.remove('active');
+        }
+    </script>
+</body>
+</html>
